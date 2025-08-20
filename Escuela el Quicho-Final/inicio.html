@@ -1,0 +1,68 @@
+<!--doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bienvenidos</title>
+  <link rel="stylesheet" href="inicio.css" />
+  <script defer src="inicio.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#" aria-label="Inicio">🏫</a>
+
+     Botón hamburguesa 
+    <button class="menu-btn" aria-label="Abrir menú" aria-controls="nav" aria-expanded="false">
+      <span class="line"></span><span class="line"></span><span class="line"></span>
+    </button>
+
+     Única opción: Página Principal >
+    <nav id="nav" class="nav" aria-label="Menú principal">
+      <a class="nav-link" href="principal.html">Página Principal</a>
+    </nav>
+  </header>
+
+  <main class="hero" role="main" aria-label="Cartel de bienvenida">
+    <div class="overlay" aria-hidden="true"></div>
+    <h1 class="title">¡Bienvenidos a las Termas del Quicho!</h1>
+  </main>
+</body>
+</html-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" type="image/png" href="logo_quicho.jpeg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termas del Quicho</title>
+  <link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+  <!-- Header con logo + menú -->
+  <header class="navbar">
+    <a href="inicio.html" class="logo">
+      <img src="logo_quicho.jpeg" alt="Logo Termas del Quicho" class="logo-img">
+      <span>Termas del Quicho</span>
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav-links">
+      <a href="elquicho.html">Página Principal</a>
+    </nav>
+  </header>
+
+  <!-- Sección principal -->
+  <main class="hero" role="main" aria-label="Cartel de bienvenida">
+    <div class="overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+      <h1 class="title">¡Bienvenidos a las Termas del Quicho!</h1>
+      <p class="description">
+        Un lugar único en Córdoba donde la naturaleza, el agua termal y la tranquilidad
+        se combinan para ofrecer una experiencia inolvidable a grandes y chicos.
+      </p>
+    </div>
+  </main>
+
+  <script src="inicio.js"></script>
+</body>
+</html>

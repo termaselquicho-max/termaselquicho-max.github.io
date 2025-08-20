@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" type="image/png" href="logo_quicho.jpeg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Termas el Quicho</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Mejoras en la barra de navegación */
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 15px;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-container">
+      <h1 class="logo">Termas el Quicho</h1>
+      <nav class="nav-links">
+        <a href="inicio.html">Inicio</a>
+        <a href="entradas.html">Entradas</a>
+        <a href="ubicacion.html">Ubicación</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2><span class="highlight-verde">Termas El Quicho</span></h2>
+      <img src="termas.jpg" alt="Termas del Quicho" class="hero-image">
+    </section>
+
+    <section class="diario">
+      <div class="texto">
+        <h3>¿Qué son las Termas del Quicho?</h3>
+        <p>Las Termas del Quicho son un afloramiento termal natural ubicado en el norte de Córdoba. </p>
+        <p>Sus aguas son calientes y ricas en minerales y sales, lo que las hace atractivas por sus propiedades terapéuticas. </p>
+        <p>Este espacio atrae tanto a turistas como a curiosos, que buscan disfrutar de sus beneficios y de la belleza del entorno. </p>
+        <p>Además, la escuela utiliza las termas como recurso para visibilizar la importancia del patrimonio natural y educativo.</p>
+      </div>
+      <div class="imagen">
+        <img src="aguas.jpg" alt="alumnos participando" />
+      </div>
+    </section>
+
+    <section class="diario">
+      <div class="imagen">
+        <img src="termasinicio.jpg" alt="Alumnos participando" />
+      </div>
+      <div class="texto">
+        <h3>¿Cómo nacieron?</h3>
+        <p>Las termas se formaron de manera natural gracias a napas profundas de agua que, al calentarse por el subsuelo, emergen a la superficie.</p>
+        <p>Este fenómeno ha ocurrido por la necesidad de la región en conseguir agua dulce.</p>
+        <p>En 1950 perforaron la tierra atrás de la escuela para conseguir agua pero el Proyecto fracasó.</p>
+        <p>Años después en una noche surgió el agua, los habitantes cercanos colocaron una bañera para retener el agua, y ahí descubrieron el fenómeno de las aguas termales.</p>
+      </div>
+    </section>
+
+    <section class="diario">
+      <div class="texto">
+        <h3>Proyecto educativo</h3>
+        <p>La Escuela Rural Rubén Darío utiliza las termas como herramienta educativa y turística.</p>
+        <p>Los alumnos participan en actividades de conciencia ambiental, investigación y preservación del espacio natural.</p>
+        <p>El proyecto busca conectar educación, comunidad y turismo, mostrando cómo los recursos naturales pueden integrarse al aprendizaje.</p>
+        <p>También se realizan talleres y visitas guiadas, fomentando el respeto por el entorno y el aprendizaje práctico.</p>
+      </div>
+      <div class="imagen">
+        <img src="alumnos.jpg" alt="Alumnos participando" />
+      </div>
+    </section>
+
+    <!-- Carrusel -->
+    <section class="carrusel">
+      <div class="carrusel-wrapper">
+        <button class="carrusel-btn prev" id="prevBtn">&#10094;</button>
+        <div class="carrusel-container" id="carrusel">
+          <div class="carrusel-slide"><img src="alumnos.jpg" alt="Vista 1"></div>
+          <div class="carrusel-slide"><img src="termas.jpg" alt="Vista 2"></div>
+          <div class="carrusel-slide"><img src="aguas.jpg" alt="Vista 3"></div>
+            <div class="carrusel-slide"><img src="logo_quicho.jpeg" alt="Vista 3"></div>
+          <div class="carrusel-slide">
+            <video id="videoSlide" controls muted>
+              <source src="NiñosDelQuicho.mp4" type="video/mp4">
+              Tu navegador no soporta videos HTML5.
+            </video>
+          </div>
+        </div>
+        <button class="carrusel-btn next" id="nextBtn">&#10095;</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Escuela Rural Rubén Darío</p>
+    <p>Contacto: WhatsApp al 3549 460978</p>
+    <p>Gmail: rubendarioelquicho@gmail.com</p>
+  </footer>
+
+  <!-- Script del carrusel -->
+  <script>
+    const carrusel = document.getElementById("carrusel");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const videoSlide = document.getElementById("videoSlide");
+
+    let index = 0;
+    const totalSlides = carrusel.children.length;
+
+    function updateCarrusel() {
+      carrusel.style.transform = `translateX(-${index * 100}%)`;
+
+      // Reproducir solo si el video está activo, sino pausar y reiniciar
+      if(index === totalSlides - 1){
+        videoSlide.play();
+      } else {
+        videoSlide.pause();
+        videoSlide.currentTime = 0;
+      }
+    }
+
+    nextBtn.addEventListener("click", () => {
+      index = (index + 1) % totalSlides;
+      updateCarrusel();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      index = (index - 1 + totalSlides) % totalSlides;
+      updateCarrusel();
+    });
+  </script>
+</body>
+</html>
